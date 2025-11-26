@@ -1,5 +1,5 @@
 <template>
-    <section ref="listRef" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4 p-4">
+    <section class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4 p-4">
         <div v-for="pokemon in pokemons" :key="pokemon.name">
             <CardComponent :pokemonURL="pokemon.url" :pokemonName="pokemon.name" />
         </div>
@@ -17,7 +17,6 @@ import { onMounted, ref, useTemplateRef } from 'vue';
 import { useInfiniteScroll } from '@vueuse/core'
 import axios from 'axios';
 
-const listRef = useTemplateRef('listRef')
 const loading = ref(false)
 const next = ref(null)
 const service = usePokemonService()
